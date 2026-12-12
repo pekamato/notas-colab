@@ -1,7 +1,6 @@
 from django.http import HttpResponse
 from notas.models import Nota
 
-
 def inicio(request):
     notas = Nota.objects.count()
     return HttpResponse(

@@ -1,5 +1,10 @@
 from django.http import HttpResponse
-
+from notas.models import Nota
 
 def inicio(request):
-    return HttpResponse("<h1>Mis notas</h1><p>Tus ideas, en orden</p><footer>Notas Colab 226</footer>")
+    notas = Nota.objects.count()
+    return HttpResponse(
+        f"<h1>Notas Colab</h1><p>Tus ideas, en orden.</p>"
+        f"<p>Notas Guardadas:{notas}</p>"
+        "<footer>Notas Colab 226</footer>"
+    )

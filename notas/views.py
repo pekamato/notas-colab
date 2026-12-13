@@ -1,3 +1,10 @@
-from django.shortcuts import render
+from django.http import HttpResponse
+from notas.models import Nota
 
-# Create your views here.
+def inicio(request):
+    notas = Nota.objects.count()
+    return HttpResponse(
+        f"<h1>Notas Colab</h1><p>Tus ideas, en orden.</p>"
+        f"<p>Notas Guardadas:{notas}</p>"
+        "<footer>Notas Colab 226</footer>"
+    )
